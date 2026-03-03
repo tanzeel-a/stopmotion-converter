@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>StopMotion Converter | Verdant Pages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Light Mode - Verdant Pages */
+    --background: hsl(140 8% 96%);
+    --foreground: hsl(165 15% 11%);
+    --card: hsl(40 24% 99%);
+    --card-foreground: hsl(165 15% 11%);
+    --primary: hsl(166 16% 12%);
+    --primary-foreground: hsl(38 16% 92%);
+    --secondary: hsl(165 12% 92%);
+    --muted: hsl(165 15% 93%);
+    --muted-foreground: hsl(165 9% 33%);
+    --accent: hsl(146 42% 31%);
+    --accent-light: hsl(146 42% 41%);
+    --border: hsl(165 14% 82%);
+    --destructive: hsl(0 84% 60%);
+    --ring: hsl(146 42% 31%);
+
+    /* Nature Colors */
+    --nature-leaf: hsl(145 45% 40%);
+    --nature-petal: hsl(350 60% 75%);
+    --nature-butterfly: hsl(200 70% 60%);
+
+    /* Glass */
+    --glass-bg: hsl(38 26% 99% / 0.88);
+    --glass-border: hsl(165 14% 80% / 0.8);
+    --glass-blur: 8px;
+    --glass-shadow: 0 10px 30px rgba(17, 24, 39, 0.05);
+
+    /* Radius */
+    --radius: 0.75rem;
+    --radius-lg: 1.5rem;
+    --radius-xl: 2rem;
+
+    /* Fonts */
+    --font-heading: 'Manrope', sans-serif;
+    --font-sans: 'Manrope', sans-serif;
+    --font-serif: 'Source Serif 4', serif;
+  }
+
+  .dark {
+    --background: hsl(160 25% 3%);
+    --foreground: hsl(38 16% 92%);
+    --card: hsl(166 16% 10%);
+    --card-foreground: hsl(38 16% 92%);
+    --primary: hsl(38 16% 92%);
+    --primary-foreground: hsl(166 16% 12%);
+    --secondary: hsl(165 12% 15%);
+    --muted: hsl(165 15% 12%);
+    --muted-foreground: hsl(40 10% 70%);
+    --accent: hsl(146 35% 46%);
+    --accent-light: hsl(146 35% 56%);
+    --border: hsl(165 10% 25%);
+
+    --nature-leaf: hsl(145 40% 35%);
+    --nature-petal: hsl(350 50% 60%);
+    --nature-firefly: hsl(55 100% 70%);
+
+    --glass-bg: hsl(166 16% 10% / 0.9);
+    --glass-border: hsl(165 10% 25% / 0.8);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--background);
+    color: var(--foreground);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* Animated Nature Background */
+  .nature-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .leaf {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--nature-leaf);
+    opacity: 0.15;
+    border-radius: 0 70% 0 70%;
+    animation: drift 15s infinite ease-in-out;
+  }
+
+  .leaf:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+  .leaf:nth-child(2) { left: 80%; top: 30%; animation-delay: -3s; transform: scale(1.5); }
+  .leaf:nth-child(3) { left: 30%; top: 70%; animation-delay: -6s; transform: scale(0.8); }
+  .leaf:nth-child(4) { left: 70%; top: 80%; animation-delay: -9s; }
+  .leaf:nth-child(5) { left: 50%; top: 10%; animation-delay: -12s; transform: scale(1.2); }
+
+  @keyframes drift {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-20px) rotate(10deg); }
+    50% { transform: translateY(0) rotate(0deg); }
+    75% { transform: translateY(20px) rotate(-10deg); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .animate-fade-in { animation: fadeInUp 0.5s ease-out forwards; }
+  .animate-scale-in { animation: scaleIn 0.3s ease-out forwards; }
+  .animate-float { animation: float 6s infinite ease-in-out; }
+  .animate-sway { animation: sway 4s infinite ease-in-out; }
+
+  /* Glass Morphism */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-thick {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    box-shadow: 0 20px 40px rgba(17, 24, 39, 0.08);
+    transform: translateY(-2px);
+  }
+
+  /* Layout */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  /* Theme Toggle */
+  .theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    transition: all 0.2s;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .theme-toggle:hover {
+    background: var(--secondary);
+    transform: scale(1.05);
+  }
+
+  .theme-toggle .sun { display: block; }
+  .theme-toggle .moon { display: none; }
+  .dark .theme-toggle .sun { display: none; }
+  .dark .theme-toggle .moon { display: block; }
+
+  /* Header */
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--accent), var(--nature-leaf));
+    border-radius: var(--radius);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    animation: float 6s infinite ease-in-out;
+  }
+
+  .logo-text {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--foreground);
+  }
+
+  h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    text-wrap: balance;
+  }
+
+  h1 span {
+    background: linear-gradient(90deg, var(--accent), var(--nature-leaf));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    font-family: var(--font-serif);
+    color: var(--muted-foreground);
+    font-size: 18px;
+    font-weight: 400;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* Upload Zone */
+  .upload-zone {
+    border-radius: var(--radius-lg);
+    padding: 56px 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.6s ease-out 0.1s both;
+  }
+
+  .upload-zone:hover,
+  .upload-zone.drag-over {
+    border-color: var(--accent);
+    background: hsl(146 42% 31% / 0.08);
+    transform: translateY(-2px);
+  }
+
+  .upload-zone input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .upload-icon {
+    font-size: 52px;
+    margin-bottom: 16px;
+    animation: float 6s infinite ease-in-out;
+  }
+
+  .upload-zone h3 {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--foreground);
+  }
+
+  .upload-zone p {
+    color: var(--muted-foreground);
+    font-size: 15px;
+  }
+
+  .file-types {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 4px);
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--muted-foreground);
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .tag:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  /* Settings Panel */
+  .settings-panel {
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    margin-top: 16px;
+    display: none;
+  }
+
+  .settings-panel.visible {
+    display: block;
+    animation: fadeInUp 0.4s ease-out;
+  }
+
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 560px) {
+    .settings-grid { grid-template-columns: 1fr; }
+  }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .field label span {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 15px;
+  }
+
+  input[type=range] {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--border);
+    outline: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  input[type=range]:hover {
+    background: var(--muted);
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--nature-leaf));
+    cursor: pointer;
+    box-shadow: 0 2px 8px hsl(146 42% 31% / 0.3);
+    transition: transform 0.2s;
+  }
+
+  input[type=range]::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .toggle-row:last-child { border-bottom: none; }
+
+  .toggle-info h4 {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .toggle-info p {
+    font-size: 13px;
+    color: var(--muted-foreground);
+    margin-top: 4px;
+  }
+
+  .toggle {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .toggle input { opacity: 0; width: 0; height: 0; }
+
+  .toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: all 0.3s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .toggle input:checked + .toggle-slider {
+    background: linear-gradient(135deg, var(--accent), var(--nature-leaf));
+  }
+
+  .toggle input:checked + .toggle-slider::before {
+    transform: translateX(20px);
+  }
+
+  .settings-title {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--foreground);
+  }
+
+  .settings-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Video Preview */
+  .preview-area {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-top: 16px;
+    display: none;
+  }
+
+  .preview-area.visible {
+    display: block;
+    animation: fadeInUp 0.4s ease-out;
+  }
+
+  .preview-header {
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .preview-header h3 {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--foreground);
+  }
+
+  .file-info {
+    font-size: 13px;
+    color: var(--muted-foreground);
+    font-family: var(--font-serif);
+  }
+
+  video {
+    width: 100%;
+    display: block;
+    background: hsl(160 25% 5%);
+    max-height: 360px;
+    object-fit: contain;
+  }
+
+  /* Convert Button */
+  .convert-btn {
+    width: 100%;
+    padding: 18px;
+    margin-top: 16px;
+    background: linear-gradient(135deg, var(--accent), var(--nature-leaf));
+    border: none;
+    border-radius: var(--radius-lg);
+    color: white;
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    letter-spacing: -0.3px;
+  }
+
+  .convert-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px hsl(146 42% 31% / 0.35);
+  }
+
+  .convert-btn:active { transform: translateY(-1px); }
+  .convert-btn.visible { display: flex; }
+
+  .convert-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Progress */
+  .progress-area {
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    margin-top: 16px;
+    display: none;
+    text-align: center;
+  }
+
+  .progress-area.visible {
+    display: block;
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  .progress-label {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--foreground);
+  }
+
+  .progress-bar-wrap {
+    background: var(--border);
+    border-radius: 10px;
+    height: 14px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--nature-leaf));
+    border-radius: 10px;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .progress-pct {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--accent), var(--nature-leaf));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .progress-note {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--muted-foreground);
+    margin-top: 10px;
+  }
+
+  /* Download Area */
+  .download-area {
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    margin-top: 16px;
+    text-align: center;
+    display: none;
+  }
+
+  .download-area.visible {
+    display: block;
+    animation: scaleIn 0.4s ease-out;
+  }
+
+  .success-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+    animation: float 6s infinite ease-in-out;
+  }
+
+  .download-area h3 {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--foreground);
+  }
+
+  .download-area p {
+    font-family: var(--font-serif);
+    color: var(--muted-foreground);
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    background: linear-gradient(135deg, var(--accent), var(--nature-leaf));
+    border: none;
+    border-radius: var(--radius);
+    color: white;
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    margin-bottom: 12px;
+  }
+
+  .download-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px hsl(146 42% 31% / 0.35);
+  }
+
+  .reset-btn {
+    display: block;
+    margin: 20px auto 0;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 28px;
+    color: var(--muted-foreground);
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .reset-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: hsl(146 42% 31% / 0.05);
+  }
+
+  /* Info Cards */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 56px;
+  }
+
+  @media (max-width: 600px) {
+    .info-grid { grid-template-columns: 1fr; }
+  }
+
+  .info-card {
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    text-align: center;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.5s ease-out backwards;
+  }
+
+  .info-card:nth-child(1) { animation-delay: 0.2s; }
+  .info-card:nth-child(2) { animation-delay: 0.3s; }
+  .info-card:nth-child(3) { animation-delay: 0.4s; }
+
+  .info-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .info-card .icon {
+    font-size: 32px;
+    margin-bottom: 14px;
+  }
+
+  .info-card h4 {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--foreground);
+  }
+
+  .info-card p {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: var(--muted-foreground);
+    line-height: 1.6;
+  }
+
+  .note-banner {
+    background: hsl(146 42% 31% / 0.08);
+    border: 1px solid hsl(146 42% 31% / 0.2);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--muted-foreground);
+    margin-top: 16px;
+    line-height: 1.6;
+  }
+
+  .note-banner strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Focus Ring */
+  .focus-ring:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+  }
+
+  /* Slider labels */
+  .slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<!-- Nature Background Elements -->
+<div class="nature-bg">
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+  <div class="leaf"></div>
+</div>
+
+<!-- Theme Toggle -->
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+  <span class="sun">&#9728;</span>
+  <span class="moon">&#9790;</span>
+</button>
+
+<div class="wrapper">
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">&#127910;</div>
+      <span class="logo-text">StopMotion</span>
+    </div>
+    <h1>Turn videos into<br><span>stop-motion magic</span></h1>
+    <p class="subtitle">Upload any video, tweak the settings, and download your choppy cinematic masterpiece.</p>
+  </header>
+
+  <!-- Upload Zone -->
+  <div class="upload-zone glass-card" id="uploadZone">
+    <input type="file" id="fileInput" accept="video/*"/>
+    <div class="upload-icon">&#128249;</div>
+    <h3>Drop your video here</h3>
+    <p>or click to browse files</p>
+    <div class="file-types">
+      <span class="tag">MP4</span>
+      <span class="tag">MOV</span>
+      <span class="tag">AVI</span>
+      <span class="tag">MKV</span>
+      <span class="tag">WEBM</span>
+      <span class="tag">Any video</span>
+    </div>
+  </div>
+
+  <!-- Original Video Preview -->
+  <div class="preview-area glass-card" id="previewArea">
+    <div class="preview-header">
+      <h3>&#127916; Original video</h3>
+      <span class="file-info" id="fileInfo"></span>
+    </div>
+    <video id="originalVideo" controls></video>
+  </div>
+
+  <!-- Settings -->
+  <div class="settings-panel glass-card" id="settingsPanel">
+    <div class="settings-title">&#9881; Stop-motion settings</div>
+    <div class="settings-grid">
+      <div class="field">
+        <label>Frame rate &mdash; <span id="fpsVal">6</span> fps</label>
+        <input type="range" id="fpsSlider" min="1" max="15" value="6" step="1"/>
+        <div class="slider-labels">
+          <span>1 fps (clay)</span>
+          <span>15 fps (smooth)</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>Color palette &mdash; <span id="colorsVal">Off</span></label>
+        <input type="range" id="colorsSlider" min="0" max="32" value="0" step="1"/>
+        <div class="slider-labels">
+          <span>Off</span>
+          <span>Posterized (8)</span>
+          <span>Rich (32)</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <h4>&#9998; Edge overlay</h4>
+          <p>Pencil-sketch style dark edges &mdash; hand-drawn look</p>
+        </div>
+        <label class="toggle"><input type="checkbox" id="toggleEdges"/><span class="toggle-slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <h4>&#128247; Frame jitter</h4>
+          <p>Random micro-shifts &mdash; simulates hand-placed camera</p>
+        </div>
+        <label class="toggle"><input type="checkbox" id="toggleJitter"/><span class="toggle-slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <h4>&#127806; Film grain</h4>
+          <p>Subtle noise texture on every frame</p>
+        </div>
+        <label class="toggle"><input type="checkbox" id="toggleGrain" checked/><span class="toggle-slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <h4>&#128161; Brightness flicker</h4>
+          <p>Random luminance variation between frames</p>
+        </div>
+        <label class="toggle"><input type="checkbox" id="toggleFlicker" checked/><span class="toggle-slider"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-banner" id="noteBanner" style="display:none;">
+    <strong>Note:</strong> Processing happens entirely in your browser using the Canvas API. No files are uploaded to any server. Large videos may take a few minutes &mdash; keep the tab open.
+  </div>
+
+  <!-- Convert Button -->
+  <button class="convert-btn" id="convertBtn">
+    <span>&#127916;</span> Convert to Stop-Motion
+  </button>
+
+  <!-- Progress -->
+  <div class="progress-area glass-card" id="progressArea">
+    <div class="progress-label" id="progressLabel">Processing frames&hellip;</div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="progress-pct" id="progressPct">0%</div>
+    <div class="progress-note" id="progressNote">Hang tight, magic is happening &#10024;</div>
+  </div>
+
+  <!-- Download -->
+  <div class="download-area glass-card" id="downloadArea">
+    <div class="success-icon">&#127881;</div>
+    <h3>Your stop-motion is ready!</h3>
+    <p id="downloadInfo">Download your converted video below</p>
+    <a id="downloadLink" class="download-btn" download="stopmotion.webm">
+      &#11015; Download Video
+    </a>
+    <div style="margin-top:20px;">
+      <video id="outputVideo" controls style="width:100%;border-radius:var(--radius-lg);background:hsl(160 25% 5%);max-height:300px;object-fit:contain;"></video>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">&#8617; Convert another video</button>
+  </div>
+
+  <!-- Info Cards -->
+  <div class="info-grid">
+    <div class="info-card glass-card">
+      <div class="icon">&#128274;</div>
+      <h4>100% Private</h4>
+      <p>Processed in your browser. Nothing leaves your device.</p>
+    </div>
+    <div class="info-card glass-card">
+      <div class="icon">&#9889;</div>
+      <h4>Canvas-powered</h4>
+      <p>Frame-by-frame processing via the HTML5 Canvas API.</p>
+    </div>
+    <div class="info-card glass-card">
+      <div class="icon">&#127912;</div>
+      <h4>6 effects</h4>
+      <p>Mix FPS, edges, colors, jitter, grain & flicker.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ─── Theme Toggle ──────────────────────────────────────────────────── //
+function toggleTheme() {
+  document.documentElement.classList.toggle('dark');
+  localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+}
+
+// Initialize theme from localStorage
+if (localStorage.getItem('theme') === 'dark' ||
+    (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+  document.documentElement.classList.add('dark');
+}
+
+// ─── State ────────────────────────────────────────────────────────── //
+let sourceFile = null;
+let outputBlob = null;
+
+// ─── DOM refs ─────────────────────────────────────────────────────── //
+const uploadZone   = document.getElementById('uploadZone');
+const fileInput    = document.getElementById('fileInput');
+const previewArea  = document.getElementById('previewArea');
+const originalVideo= document.getElementById('originalVideo');
+const fileInfo     = document.getElementById('fileInfo');
+const settingsPanel= document.getElementById('settingsPanel');
+const convertBtn   = document.getElementById('convertBtn');
+const progressArea = document.getElementById('progressArea');
+const progressBar  = document.getElementById('progressBar');
+const progressPct  = document.getElementById('progressPct');
+const progressLabel= document.getElementById('progressLabel');
+const progressNote = document.getElementById('progressNote');
+const downloadArea = document.getElementById('downloadArea');
+const downloadLink = document.getElementById('downloadLink');
+const outputVideo  = document.getElementById('outputVideo');
+const noteBanner   = document.getElementById('noteBanner');
+
+// ─── Sliders ──────────────────────────────────────────────────────── //
+const fpsSlider    = document.getElementById('fpsSlider');
+const colorsSlider = document.getElementById('colorsSlider');
+fpsSlider.addEventListener('input', () => {
+  document.getElementById('fpsVal').textContent = fpsSlider.value;
+});
+colorsSlider.addEventListener('input', () => {
+  const v = parseInt(colorsSlider.value);
+  document.getElementById('colorsVal').textContent = v === 0 ? 'Off' : v;
+});
+
+// ─── Drag & Drop ──────────────────────────────────────────────────── //
+uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+uploadZone.addEventListener('drop', e => {
+  e.preventDefault();
+  uploadZone.classList.remove('drag-over');
+  const f = e.dataTransfer.files[0];
+  if (f && f.type.startsWith('video/')) loadFile(f);
+});
+fileInput.addEventListener('change', () => {
+  if (fileInput.files[0]) loadFile(fileInput.files[0]);
+});
+
+function loadFile(file) {
+  sourceFile = file;
+  const url = URL.createObjectURL(file);
+  originalVideo.src = url;
+  const mb = (file.size / 1e6).toFixed(1);
+  fileInfo.textContent = `${file.name} · ${mb} MB`;
+  previewArea.classList.add('visible');
+  settingsPanel.classList.add('visible');
+  convertBtn.classList.add('visible');
+  noteBanner.style.display = 'block';
+  downloadArea.classList.remove('visible');
+  progressArea.classList.remove('visible');
+}
+
+// ─── Convert ──────────────────────────────────────────────────────── //
+convertBtn.addEventListener('click', startConversion);
+
+async function startConversion() {
+  const targetFps  = parseInt(fpsSlider.value);
+  const nColors    = parseInt(colorsSlider.value);
+  const useEdges   = document.getElementById('toggleEdges').checked;
+  const useJitter  = document.getElementById('toggleJitter').checked;
+  const useGrain   = document.getElementById('toggleGrain').checked;
+  const useFlicker = document.getElementById('toggleFlicker').checked;
+
+  convertBtn.disabled = true;
+  progressArea.classList.add('visible');
+  downloadArea.classList.remove('visible');
+
+  try {
+    const blob = await processVideo(sourceFile, { targetFps, nColors, useEdges, useJitter, useGrain, useFlicker });
+    outputBlob = blob;
+    const outUrl = URL.createObjectURL(blob);
+    downloadLink.href = outUrl;
+    const ext = blob.type.includes('mp4') ? 'mp4' : 'webm';
+    downloadLink.download = `stopmotion_${Date.now()}.${ext}`;
+    outputVideo.src = outUrl;
+    document.getElementById('downloadInfo').textContent =
+      `Size: ${(blob.size / 1e6).toFixed(1)} MB · Format: ${ext.toUpperCase()}`;
+    progressArea.classList.remove('visible');
+    downloadArea.classList.add('visible');
+  } catch(err) {
+    progressArea.classList.remove('visible');
+    alert('Conversion failed: ' + err.message);
+    console.error(err);
+  }
+  convertBtn.disabled = false;
+}
+
+// ─── Core processing pipeline ─────────────────────────────────────── //
+async function processVideo(file, opts) {
+  const { targetFps, nColors, useEdges, useJitter, useGrain, useFlicker } = opts;
+
+  // 1. Load source video metadata
+  const video = document.createElement('video');
+  video.src = URL.createObjectURL(file);
+  video.muted = true;
+  await new Promise(res => { video.onloadedmetadata = res; });
+
+  const srcFps      = await detectFps(video) || 30;
+  const duration    = video.duration;
+  const W           = video.videoWidth;
+  const H           = video.videoHeight;
+  const totalFrames = Math.ceil(duration * srcFps);
+  const frameInterval = Math.max(1, Math.round(srcFps / targetFps));
+
+  updateProgress(0, `Preparing... (${W}×${H}, ${srcFps.toFixed(0)}fps, ${duration.toFixed(1)}s)`);
+
+  // 2. Canvas + recorder setup
+  const canvas  = document.createElement('canvas');
+  canvas.width  = W; canvas.height = H;
+  const ctx     = canvas.getContext('2d');
+
+  const mimeType = MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')
+    ? 'video/mp4;codecs=avc1'
+    : MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+    ? 'video/webm;codecs=vp9'
+    : 'video/webm';
+
+  const chunks  = [];
+  const recorder = new MediaRecorder(canvas.captureStream(srcFps), { mimeType, videoBitsPerSecond: 4_000_000 });
+  recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+  const recorderStop = new Promise(res => { recorder.onstop = () => res(new Blob(chunks, { type: mimeType })); });
+  recorder.start();
+
+  // 3. Seek + draw frame by frame
+  let keptImageData = null;
+  const frameTime = 1 / srcFps;
+
+  for (let i = 0; i < totalFrames; i++) {
+    const t = i * frameTime;
+    if (t > duration) break;
+
+    // Only re-render at the interval
+    if (i % frameInterval === 0) {
+      await seekTo(video, t);
+      ctx.drawImage(video, 0, 0, W, H);
+
+      let imgData = ctx.getImageData(0, 0, W, H);
+
+      if (nColors > 0)   imgData = quantizeColors(imgData, nColors);
+      if (useEdges)       imgData = applyEdges(imgData);
+      if (useGrain)       imgData = applyGrain(imgData);
+      if (useFlicker)     imgData = applyFlicker(imgData);
+
+      if (useJitter) {
+        ctx.putImageData(imgData, 0, 0);
+        const dx = Math.round((Math.random() - 0.5) * 6);
+        const dy = Math.round((Math.random() - 0.5) * 6);
+        const tmp = ctx.getImageData(0, 0, W, H);
+        ctx.clearRect(0, 0, W, H);
+        ctx.putImageData(tmp, dx, dy);
+        imgData = ctx.getImageData(0, 0, W, H);
+      }
+
+      keptImageData = imgData;
+    }
+
+    if (keptImageData) {
+      ctx.putImageData(keptImageData, 0, 0);
+    }
+
+    // Yield + update
+    if (i % 10 === 0) {
+      const pct = Math.round((i / totalFrames) * 100);
+      updateProgress(pct, `Processing frame ${i} of ${totalFrames}…`);
+      await new Promise(r => setTimeout(r, 0));
+    }
+  }
+
+  recorder.stop();
+  updateProgress(100, 'Finalising…');
+  const blob = await recorderStop;
+  return blob;
+}
+
+// ─── Seek helper ──────────────────────────────────────────────────── //
+function seekTo(video, time) {
+  return new Promise(res => {
+    const onSeeked = () => { video.removeEventListener('seeked', onSeeked); res(); };
+    video.addEventListener('seeked', onSeeked);
+    video.currentTime = time;
+  });
+}
+
+// ─── FPS detection ────────────────────────────────────────────────── //
+async function detectFps(video) {
+  if (video.getVideoPlaybackQuality) {
+    // Not reliable for detection, skip
+  }
+  // Heuristic: assume 30 unless we can figure it out
+  return 30;
+}
+
+// ─── Image effects ────────────────────────────────────────────────── //
+function applyGrain(imgData) {
+  const d = imgData.data;
+  const intensity = 20;
+  for (let i = 0; i < d.length; i += 4) {
+    const n = (Math.random() - 0.5) * intensity * 2;
+    d[i]   = clamp(d[i]   + n);
+    d[i+1] = clamp(d[i+1] + n);
+    d[i+2] = clamp(d[i+2] + n);
+  }
+  return imgData;
+}
+
+function applyFlicker(imgData) {
+  const factor = 1 + (Math.random() - 0.5) * 0.12;
+  const d = imgData.data;
+  for (let i = 0; i < d.length; i += 4) {
+    d[i]   = clamp(d[i]   * factor);
+    d[i+1] = clamp(d[i+1] * factor);
+    d[i+2] = clamp(d[i+2] * factor);
+  }
+  return imgData;
+}
+
+function applyEdges(imgData) {
+  const W = imgData.width, H = imgData.height;
+  const src = imgData.data;
+  // Simple sobel on grayscale
+  const gray = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) {
+    const p = i * 4;
+    gray[i] = 0.299 * src[p] + 0.587 * src[p+1] + 0.114 * src[p+2];
+  }
+  const out = new ImageData(W, H);
+  const od = out.data;
+  for (let y = 1; y < H - 1; y++) {
+    for (let x = 1; x < W - 1; x++) {
+      const idx = y * W + x;
+      const gx = -gray[idx-W-1] + gray[idx-W+1] - 2*gray[idx-1] + 2*gray[idx+1] - gray[idx+W-1] + gray[idx+W+1];
+      const gy = -gray[idx-W-1] - 2*gray[idx-W] - gray[idx-W+1] + gray[idx+W-1] + 2*gray[idx+W] + gray[idx+W+1];
+      const edge = Math.min(255, Math.sqrt(gx*gx + gy*gy));
+      const strength = edge / 255 * 0.65;
+      const p = idx * 4;
+      od[p]   = clamp(src[p]   * (1 - strength));
+      od[p+1] = clamp(src[p+1] * (1 - strength));
+      od[p+2] = clamp(src[p+2] * (1 - strength));
+      od[p+3] = 255;
+    }
+  }
+  return out;
+}
+
+function quantizeColors(imgData, k) {
+  // Fast palette reduction using median cut approximation (simple binning)
+  const d = imgData.data;
+  const step = Math.max(1, Math.round(256 / Math.cbrt(k)));
+  for (let i = 0; i < d.length; i += 4) {
+    d[i]   = Math.round(d[i]   / step) * step;
+    d[i+1] = Math.round(d[i+1] / step) * step;
+    d[i+2] = Math.round(d[i+2] / step) * step;
+  }
+  return imgData;
+}
+
+function clamp(v) { return Math.max(0, Math.min(255, v)); }
+
+// ─── Progress ─────────────────────────────────────────────────────── //
+function updateProgress(pct, label) {
+  progressBar.style.width = pct + '%';
+  progressPct.textContent = pct + '%';
+  if (label) progressLabel.textContent = label;
+  if (pct === 100) progressNote.textContent = 'Almost done…';
+}
+
+// ─── Reset ────────────────────────────────────────────────────────── //
+function resetAll() {
+  sourceFile = null; outputBlob = null;
+  fileInput.value = '';
+  originalVideo.src = '';
+  outputVideo.src = '';
+  previewArea.classList.remove('visible');
+  settingsPanel.classList.remove('visible');
+  convertBtn.classList.remove('visible');
+  downloadArea.classList.remove('visible');
+  progressArea.classList.remove('visible');
+  noteBanner.style.display = 'none';
+  convertBtn.disabled = false;
+  progressBar.style.width = '0%';
+}
+</script>
+</body>
+</html>
